@@ -1,8 +1,8 @@
 # Hasil uji: kirim ulang offline tanpa data dobel
 
 **Tanggal:** 8 Desember 2026
-**Kode:** `spikes/offline-sync/` (kode percobaan, bukan kode produksi)
-**Menjalankan:** `spikes/offline-sync/run.sh`
+**Kode:** kode percobaan `spikes/offline-sync/` tidak disimpan di repository.
+Dokumen ini mencatat hasil dan polanya.
 
 ## Lingkungan
 

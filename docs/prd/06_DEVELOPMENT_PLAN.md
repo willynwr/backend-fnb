@@ -22,9 +22,9 @@ Ini usulan. Cek dulu sebelum mulai.
 
 ```
 android-fnb/
-  Android_POS_FnB_Service_PRD_v1/   # spesifikasi
-  backend/                          # Laravel
-  mobile/                           # Flutter
+  backend/     # Laravel, repository backend-fnb
+    docs/      # spesifikasi dan rancangan
+  mobile/      # Flutter, repository mobile-fnb
 ```
 
 - **Backend:** controller tipis, aturan bisnis di `app/Services`
