@@ -13,3 +13,10 @@ php artisan serve
 ```
 
 Tes: `php artisan test`
+
+## Dokumen
+
+- `docs/prd/` spesifikasi dan development plan
+- `docs/fase-0/` keputusan, rancangan database, kontrak API, hasil uji
+
+Bagian Supabase di PRD 02 dan 05 sudah diganti Laravel + MySQL (lihat plan 06).
