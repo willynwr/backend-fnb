@@ -50,8 +50,19 @@ Mencabut token. Request berikutnya dari HP itu dibalas `401`.
 
 ### `GET /employee-profiles` (token perangkat)
 
-Daftar profil aktif beserta izin dan data verifikasi PIN offline. Format data
-verifikasi ditentukan di Fase 2.
+Daftar profil aktif beserta izin dan verifier PIN offline (token Owner juga
+boleh, tanpa verifier). Verifier dibuat saat PIN diatur:
+
+```json
+{ "id": "uuid", "display_name": "Sari", "employee_code": "C1",
+  "role": { "id": "uuid", "name": "Cashier" }, "permissions": ["pos.sell"],
+  "has_pin": true,
+  "pin_verifier": { "algorithm": "pbkdf2-sha256", "salt": "hex", "hash": "hex (64 byte)", "iterations": 120000 } }
+```
+
+HP memeriksa PIN offline dengan `PBKDF2-HMAC-SHA256(pin, salt, iterations, 64 byte)`
+lalu membandingkan dengan `hash`. Respons juga memuat `config_version`; bila naik,
+HP menarik ulang daftar ini. Pembatasan percobaan offline diatur di aplikasi.
 
 ### `POST /auth/pin` (token perangkat)
 
@@ -59,7 +70,29 @@ verifikasi ditentukan di Fase 2.
 { "employee_profile_id": "uuid", "pin": "123456" }
 ```
 
-Balasan: izin profil. Salah berulang dibalas `429`.
+Balasan: `token` karyawan (12 jam, satu sesi per HP), `employee`, `permissions`.
+PIN salah dibalas `401 INVALID_PIN` (dengan `attempts_left`); setelah 5 kali salah
+profil terkunci 15 menit: `429 PIN_LOCKED` (+ header `Retry-After`).
+
+## Pengaturan dan izin (Fase 2)
+
+| Endpoint | Token | Keterangan |
+|---|---|---|
+| `POST /settings-pin` | Owner (elevated bila sudah ada) | PIN Settings 6–8 digit |
+| `GET /devices` | Owner | Daftar HP |
+| `GET /roles` | Owner | Role beserta izin dan daftar izin yang tersedia |
+| `PUT /roles/{id}/permissions` | Elevated | Role Owner terkunci |
+| `POST /employee-profiles` | Elevated | PIN 4–8 digit opsional |
+| `PATCH /employee-profiles/{id}` | Elevated | Profil Owner tidak bisa diubah role/statusnya |
+| `PUT /employee-profiles/{id}/pin` | Elevated | Mengakhiri sesi profil itu |
+| `GET /audit-logs` | Owner / karyawan berizin `audit.view` | Cursor pagination |
+| `GET /auth/me`, `POST /auth/logout` | Semua | |
+| `POST /auth/dev-owner` | - | Hanya `local`/tes dan `ACCESS_DEV_LOGIN=true`; selain itu `404` |
+
+Kode error tambahan: `ELEVATION_REQUIRED` (403), `SETTINGS_PIN_NOT_SET` (409),
+`INVALID_GOOGLE_TOKEN` (401), `GOOGLE_NOT_CONFIGURED` (503), `OWNER_PROFILE_LOCKED`
+dan `OWNER_ROLE_LOCKED` (422). Setiap perubahan karyawan/role menaikkan
+`config_version` dan tercatat di `audit_logs`.
 
 ## Katalog
 

@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'google' => [
+        // Client ID tipe "Web application": dipakai server untuk memeriksa ID token Owner.
+        // Client secret TIDAK dipakai di sini (baru Fase 6, Google Sheets).
+        'web_client_id' => env('GOOGLE_WEB_CLIENT_ID', ''),
+    ],
+
 ];

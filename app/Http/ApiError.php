@@ -18,6 +18,14 @@ class ApiError
             return null;
         }
 
+        if ($e instanceof ApiException) {
+            return response()->json(
+                ['error' => ['code' => $e->errorCode, 'message' => $e->getMessage()] + $e->extra],
+                $e->status,
+                $e->headers,
+            );
+        }
+
         [$status, $code, $message] = match (true) {
             $e instanceof ValidationException => [422, 'VALIDATION_FAILED', $e->getMessage()],
             $e instanceof AuthenticationException => [401, 'UNAUTHENTICATED', 'Belum login.'],

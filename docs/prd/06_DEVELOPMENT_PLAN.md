@@ -115,11 +115,13 @@ setelah Fase 0.
 
 ### Fase 2 — Akses
 
-- [ ] Login Owner, pembuatan workspace usaha.
-- [ ] Pendaftaran dan pencabutan perangkat.
-- [ ] Profil karyawan, PIN (hash, rate limit, lockout).
-- [ ] Role, permission, middleware, policy.
-- [ ] Proteksi Settings, audit log, versi konfigurasi.
+- [x] Login Owner, pembuatan workspace usaha (backend; verifikasi Google
+  asli menunggu Client ID Web, saat ini diuji dengan verifikator palsu).
+- [x] Pendaftaran dan pencabutan perangkat.
+- [x] Profil karyawan, PIN (hash, rate limit, lockout, verifier offline).
+- [x] Role, permission, middleware (policy per modul menyusul di fase fiturnya).
+- [x] Proteksi Settings (PIN + token elevated), audit log, versi konfigurasi.
+- [ ] Sisi aplikasi: Google Sign-In, layar PIN, pairing perangkat.
 
 **Selesai jika:** semua tes "Authentication and access" di dokumen 05 yang tidak
 bergantung pada fitur fase berikutnya lulus.
